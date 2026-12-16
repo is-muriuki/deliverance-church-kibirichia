@@ -1,0 +1,669 @@
+/* ==========================================================================
+   Deliverance Church Kibirichia - Shared Stylesheet
+   Rebrand quickly by editing the CSS custom properties in :root.
+   ========================================================================== */
+
+:root {
+  /* Color palette tailored for a warm, trustworthy Kenyan church */
+  --color-primary: #1e3a5f;       /* Deep royal navy */
+  --color-primary-dark: #142842;
+  --color-accent: #c88a1e;        /* Warm gold */
+  --color-accent-hover: #a87114;
+  --color-whatsapp: #1fa855;      /* High-contrast WhatsApp green */
+  --color-whatsapp-hover: #178743;
+
+  --color-bg: #faf9f6;            /* Soft warm off-white */
+  --color-surface: #ffffff;
+  --color-surface-alt: #f1efe9;
+  --color-text: #1f2933;
+  --color-text-muted: #52606d;
+  --color-border: #e2dfd7;
+
+  /* Typography: clean system stack for fast mobile loading */
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 8px rgba(20, 40, 66, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 40, 66, 0.10);
+  --container-max: 1120px;
+}
+
+/* Reset & base rules */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.15rem;
+}
+
+.section {
+  padding: 3rem 0;
+}
+
+.section-alt {
+  background-color: var(--color-surface-alt);
+}
+
+.section-header {
+  margin-bottom: 1.75rem;
+}
+
+.section-header h2 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+.section-header p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 46px; /* Comfortable mobile tap target */
+  padding: 0.7rem 1.35rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-outline-light {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Top announcement bar for motto */
+.top-motto-bar {
+  background-color: var(--color-primary-dark);
+  color: #f8fafc;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 0.45rem 1rem;
+}
+
+/* Header & mobile navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 1rem;
+}
+
+.brand-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.brand-logo:hover {
+  text-decoration: none;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.brand-sub {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent-hover);
+  font-weight: 700;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 1.3rem;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.site-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  padding: 1rem 1.15rem 1.25rem;
+}
+
+.site-nav.is-open {
+  display: block;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.nav-list a:hover,
+.nav-list a[aria-current="page"] {
+  background-color: var(--color-surface-alt);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* Hero section */
+.hero {
+  position: relative;
+  background-color: var(--color-primary-dark);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.hero-media {
+  position: relative;
+  max-height: 460px;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  opacity: 0.36;
+}
+
+.hero-content {
+  position: relative;
+  padding: 2.25rem 0 2.75rem;
+  margin-top: -360px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fbd38d;
+  margin-bottom: 0.5rem;
+}
+
+.hero h1 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 5.5vw, 2.9rem);
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.hero-motto {
+  margin: 0 0 1.35rem;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: #f1f5f9;
+  max-width: 38rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Grids & cards */
+.grid-2,
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--color-primary);
+}
+
+.card p {
+  margin: 0 0 0.65rem;
+  color: var(--color-text-muted);
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.schedule-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.schedule-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.96rem;
+}
+
+.schedule-list li:last-child {
+  border-bottom: none;
+}
+
+.schedule-time {
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+/* Pastor spotlight & banner preview */
+.leader-photo {
+  border-radius: var(--radius-md);
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  object-position: top center; /* Keeps Rev. Leon Mbae's head/face framed cleanly */
+}
+
+.banner-photo {
+  border-radius: var(--radius-md);
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.note-box {
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-left: 4px solid var(--color-accent);
+  background-color: #fffbeb;
+  color: #5c4308;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.88rem;
+}
+
+/* Giving preview strip */
+.giving-box {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.35rem;
+}
+
+.giving-box h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 4vw, 2rem);
+}
+
+.giving-box p {
+  margin: 0 0 1.25rem;
+  color: #e2e8f0;
+  max-width: 42rem;
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--color-primary-dark);
+  color: #e2e8f0;
+  padding: 2.75rem 0 2rem;
+  margin-top: 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.site-footer h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  color: #ffffff;
+}
+
+.site-footer p,
+.site-footer a {
+  color: #cbd5e1;
+  font-size: 0.94rem;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.4rem;
+}
+
+.footer-bottom {
+  padding-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: #94a3b8;
+}
+
+/* Floating WhatsApp button */
+.whatsapp-float {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background-color: var(--color-whatsapp);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+
+.whatsapp-float:hover {
+  background-color: var(--color-whatsapp-hover);
+  text-decoration: none;
+}
+
+/* Desktop & tablet enhancements */
+@media (min-width: 768px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    position: static;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .hero-media img,
+  .hero-content {
+    height: 440px;
+    min-height: 440px;
+    margin-top: 0;
+  }
+
+  .hero-content {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+  }
+
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+/* Dedicated framing for Rev. Leon Mbae's portrait and the church banner */
+.leader-photo {
+  display: block;
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  object-position: center 15%; /* Keeps head and face centered without slicing the top */
+}
+
+.banner-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 180px;
+  max-height: 280px;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 600px) {
+  .leader-photo {
+    height: 280px;
+    object-position: center 12%;
+  }
+
+  .banner-photo {
+    max-height: 220px;
+  }
+}
+.leader-photo {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 280px !important;
+  max-height: 420px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+.banner-photo {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+/* Edge-to-edge card fill for Rev. Leon Mbae's photo and the church banner */
+.card > .leader-photo,
+.card > .banner-photo {
+  display: block !important;
+  width: calc(100% + 2.5rem) !important;
+  max-width: none !important;
+  margin-left: -1.25rem !important;
+  margin-right: -1.25rem !important;
+  margin-top: -1.25rem !important;
+  object-fit: cover !important;
+}
+
+.card > .leader-photo {
+  height: 320px !important;
+  object-position: center top !important;
+}
+
+.card > .banner-photo {
+  height: 220px !important;
+  object-position: center !important;
+}
+/* Fill the frame edge-to-edge with zero white gaps */
+.card {
+  overflow: hidden;
+}
+
+.leader-photo,
+.banner-photo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  height: 320px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+.banner-photo {
+  height: 240px !important;
+  object-position: center !important;
+}
+/* Make Rev. Leon Mbae's photo and the church banner fill their card frames cleanly */
+.card .leader-photo,
+.card .banner-photo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-radius: 10px;
+}
+
+.card .leader-photo {
+  height: 360px !important;
+  object-fit: cover !important;
+  object-position: center 15% !important;
+}
+
+.card .banner-photo {
+  height: 320px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+/* Show the entire image with zero cropping */
+.card .banner-photo,
+.card .leader-photo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 0 !important;
+}
